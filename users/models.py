@@ -22,4 +22,8 @@ class User(AbstractUser):
 
     passport_id = models.CharField(max_length=10, blank=False, null=False)
 
+    password = models.CharField(max_length=100, blank=False, null=False)
+
+    USERNAME_FIELD = 'email'
+
 
