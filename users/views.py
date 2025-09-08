@@ -26,8 +26,11 @@ class UserLoginView(APIView):
     serializer_class = UserLoginSerializer
     def post(self, request):
         serializer = self.serializer_class(data=request.data)
+
         if serializer.is_valid():
-            user = authenticate(**serializer.validated_data)
+            email = serializer.data['email']
+            password = serializer.data['password']
+            user = authenticate(request, username=email, password=password)
             if user:
                 login(request, user)
                 return Response({'message':'Login Successful'})
